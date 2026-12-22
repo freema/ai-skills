@@ -1,32 +1,26 @@
 ---
 name: seo-blog
-description: "Write player-focused, SEO-optimized blog posts for PixelDen. Use for any new article in content/blog/. Hard rule: NO technical/devlog content (no tech stack, code, internals, file paths, framework names). Audience is players, not developers."
+description: "Write SEO-optimized blog posts for PixelDen, for players or for developers. Use for any new article in content/blog/. Technical articles (engines, code, performance, how a game was made) are welcome: real code, measured numbers, links to the source."
 ---
 
 # PixelDen SEO Blog Writing
 
-Write blog posts that rank in Google + AI search engines (ChatGPT, Perplexity, Gemini) AND make players want to click "Play Now". Every article is content marketing for the games — never a changelog.
+Write blog posts that rank in Google + AI search engines (ChatGPT, Perplexity, Gemini) AND make the reader want to open the game. Every article is content marketing for the games — never a changelog.
 
-## The #1 Rule: No Technical Content
+## Two Kinds of Article
 
-PixelDen blog readers are **players**, not developers. Banned from articles:
+Decide first who the article is for. Technical content is welcome (the old ban on it was dropped in December 2026).
 
-- Tech stack names (Phaser, React Router, Vite, TypeScript, Drizzle, Redis, Docker)
-- Code snippets, file paths (`app/games/...`), variable names, function names
-- Internal architecture (FSMs, scenes, registries, helpers, hooks)
-- Numbers that only matter to engineers (canvas dimensions like "960×720", physics tick rates, sub-frame counts)
-- Commit messages, version numbers, refactor descriptions
-- "Under the hood", "infrastructure", "wired up", "opt-in", "helper"
+**For players** (new games, updates, guides, best-of lists). What the game feels like, what is new to try, the setting, concrete tips, languages and devices. Technical detail is fine where it explains something the player sees. It is not a changelog: leave out what changes nothing for them.
 
-If a sentence would only make sense to someone who has read the codebase, **delete it**.
+**For developers** (engines, how a game was made, performance, AI agents, tooling). Write for somebody who builds things:
 
-What players DO care about:
-
-- What the game feels like to play
-- What's new they can try right now
-- The fantasy / mood / setting of the game
-- Concrete play tips (controls, win conditions, strategy)
-- Languages they can play in, devices that work
+- Name the tools, versions and APIs. Show short code that really runs, copied from the repository and checked against it, not written from memory.
+- Give measured numbers and say on what they were measured (device, browser, resolution). No numbers without a source.
+- Tell the problem, what was tried, what failed and what the fix cost. A mistake that was found is worth more than a feature list.
+- Explain a term at its first use. A reader who does not know the engine should still follow.
+- Link the source, the docs and a live demo, and still link the game: it is the proof.
+- Never publish secrets, internal addresses, admin routes, anti-cheat details or anything that helps to cheat a leaderboard.
 
 ## Required Structure
 
@@ -68,7 +62,7 @@ Each bullet must be a complete claim, not a teaser. Specific numbers, names, out
 - 4-7 H2 sections per article
 - 2-3 of them include keyword variations
 - One idea per H2 (AI parses content per section)
-- Player-focused: "How to play", "What makes it fun", "Best for", not "Technical implementation"
+- For players: "How to play", "What makes it fun", "Best for". For developers: one problem or technique per section
 
 ### FAQ Section (mandatory)
 
@@ -80,6 +74,7 @@ Each bullet must be a complete claim, not a teaser. Specific numbers, names, out
 
 - News / update posts: **800-1,200 words** (the typical PixelDen post)
 - New game launch deep-dive: **1,500-2,500 words**
+- Technical article: **1,200-2,500 words**, code not counted
 - Pillar guides ("Best free browser games 2026"): **2,000-3,000 words**
 
 Do NOT pad to hit a count. Better 900 strong words than 1,500 padded.
@@ -152,23 +147,15 @@ For PixelDen articles, naturally weave in: pixel art, retro, arcade, online, fre
 
 When announcing new games, every game mention in the body should link to its page on first reference.
 
-## Forbidden Phrases (from past corrections)
+## Phrases to Avoid
 
-These appeared in earlier drafts and were rejected:
-
-- "Under the hood"
-- "Wired up", "wired through"
-- "Helper", "infrastructure", "pipeline"
-- "Opt-in", "additive"
-- "Per-device viewport", "scale manager", "FSM"
-- Anything with code-style file paths or backticks around technical terms
-- "We refactored", "we extracted", "we extended"
-
-If you catch yourself writing these, stop and rewrite the sentence from a player's POV.
+- "Under the hood", "wired up", "wired through": say what happens instead
+- "We refactored", "we extracted", "we extended": say what the reader gets from it
+- In an article for players: internal names, file paths and abbreviations nobody outside the project knows
 
 ## Tone
 
-- Direct, energetic, second person ("you")
+- Direct, second person ("you"); matter-of-fact in technical articles
 - Show, don't list features ("slice the grid and fence off bigger chunks than the AI" beats "fast-paced gameplay")
 - Concrete sensory details (the felt table, the neon grid, the cheating boss's tells)
 - Czech user, but **UI and blog copy are English-only**
@@ -179,7 +166,8 @@ Before saving:
 
 - [ ] First 1-2 sentences directly answer the implied query
 - [ ] TL;DR / Key Takeaways block after the intro
-- [ ] No technical terms, file paths, or framework names anywhere
+- [ ] Written for one reader, a player or a developer, and right for them
+- [ ] Technical article: every snippet checked against the repository, every number measured and its device named, source and demo linked
 - [ ] 4-7 H2 sections, 2-3 with keyword variations
 - [ ] FAQ section with 4-6 natural-prompt questions
 - [ ] Primary keyword in H1, first 100 words, 2-3 H2s, conclusion
@@ -189,7 +177,7 @@ Before saving:
 - [ ] 3+ internal links, descriptive anchor text
 - [ ] Word count appropriate (news 800-1,200; launch 1,500-2,500)
 - [ ] Every game mention links to `/games/[slug]` on first reference
-- [ ] Reads like a player wrote it for other players
+- [ ] Reads like a person wrote it, not a changelog
 
 ## Process for `/seo-blog` Command
 
